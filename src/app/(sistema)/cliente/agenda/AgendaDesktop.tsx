@@ -13,6 +13,7 @@ import { Loader2 } from "lucide-react"
 import { http } from "@/shared/lib/http"
 import { FirstAccessCard } from "@/features/tutorials/components/FirstAccessCard"
 import { QuickTutorialButton } from "@/features/tutorials/components/QuickTutorialButton"
+import { CustomerAppointmentsSearch } from "@/features/agenda/components/CustomerAppointmentsSearch"
 import {
   VIEW_MODES,
   formatDateString,
@@ -293,6 +294,8 @@ export default function AgendaDesktop() {
               </button>
             ))}
           </div>
+
+          <CustomerAppointmentsSearch onSelectAppointment={setSelectedApp} />
 
           <a href="/cliente/agenda/bloqueios">
             <Button size="sm" variant="outline" className="border-slate-200 bg-white h-9 font-semibold flex items-center gap-1.5 text-slate-700 hover:bg-slate-50 hover:text-slate-900 shadow-sm">

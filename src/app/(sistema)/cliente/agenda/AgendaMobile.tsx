@@ -16,6 +16,7 @@ import { SkeletonList } from "@/components/mobile/Skeleton"
 import { StatusPill, type PillTone } from "@/components/mobile/StatusPill"
 import { haptic } from "@/shared/lib/haptics"
 import { useAgenda } from "@/features/agenda/hooks/useAgenda"
+import { CustomerAppointmentsSearch } from "@/features/agenda/components/CustomerAppointmentsSearch"
 import {
   formatDateString,
   cleanDate,
@@ -295,6 +296,10 @@ export default function AgendaMobile() {
           >
             Hoje
           </button>
+          <CustomerAppointmentsSearch
+            onSelectAppointment={setSelectedApp}
+            triggerClassName="mobile-tap flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-500 transition active:scale-90"
+          />
           <Link
             href="/cliente/agenda/bloqueios"
             onClick={() => haptic()}
